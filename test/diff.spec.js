@@ -18,4 +18,20 @@ describe('turbo-git-diff', function () {
 
         expect(stat.isFile()).toBe(true);
     });
+
+    it('passes each argument separately to the platform diff command', function () {
+        var child = require('child_process');
+        spyOn(child, 'execFile');
+
+        diff(['--stat', '--', 'my file.txt']);
+
+        var call = child.execFile.mostRecentCall.args;
+        if (process.platform === 'win32') {
+            expect(call[0]).toBe('git');
+            expect(call[1]).toEqual(['diff', '--color', '--stat', '--', 'my file.txt']);
+        } else {
+            expect(call[0]).toBe('sh');
+            expect(call[1]).toEqual([path.join(__dirname, '..', 'lib', 'diff.sh'), '--stat', '--', 'my file.txt']);
+        }
+    });
 });
