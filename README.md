@@ -24,3 +24,8 @@ npm install --save turbo-git-diff
 ```javascript
 require('turbo-git-diff')(gitArgs)
 ```
+
+Pass an array of arguments to keep paths with spaces intact, for example
+`require('turbo-git-diff')(['--stat', '--', 'my file.txt'])`.
+On Windows the wrapper calls Git directly, so it also works in PowerShell
+and Command Prompt without `sh` on the PATH.
